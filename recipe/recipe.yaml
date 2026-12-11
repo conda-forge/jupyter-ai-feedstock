@@ -1,45 +1,69 @@
 context:
-  version: "3.2.0"
+  version: "3.3.0"
 
-package:
+recipe:
   name: jupyter-ai
   version: ${{ version }}
 
-source:
-  url: https://pypi.org/packages/source/j/jupyter-ai/jupyter_ai-${{ version }}.tar.gz
-  sha256: 278fb7534c187aa2ded4ffefdb0e3a41ddc4b039eaee4351e4c9d07bdd5ecbd4
-
 build:
   noarch: python
-  script: ${{ PYTHON }} -m pip install . -vv
   number: 0
 
-requirements:
-  host:
-    - python ${{ python_min }}.*
-    - hatchling >=1.4.0
-    - jupyterlab >=4.0,<5
-    - hatch-nodejs-version
-    - pip
-    - hatch-jupyter-builder
-  run:
-    - python >=${{ python_min }}
-    - jupyter-ai-acp-client >=0.3.0,<0.4.0
-    - jupyter-ai-chat-commands >=0.0.4,<0.1.0
-    - jupyter-ai-persona-manager >=0.2.0,<0.3.0
-    - jupyter-ai-router >=0.1.1,<0.2.0
-    - jupyter-ai-tools >=0.7.0,<0.8.0
-    - jupyter-live-content >=0.1.1,<0.2.0
-    - jupyter-server-mcp >=0.3.0,<0.4.0
-    - jupyterlab-chat >=0.25.0,<0.26.0
-    - jupyterlab-commands-toolkit >=0.2.0,<0.3.0
+outputs:
+  - package:
+      name: jupyter-ai-core
+    source:
+      url: https://pypi.org/packages/source/j/jupyter-ai-core/jupyter_ai_core-${{ version }}.tar.gz
+      sha256: b9aeb7c1359cb9e2a7eb97b9182dbccd91cd957affdd5da4ca7286414af0d138
+    build:
+      script: ${{ PYTHON }} -m pip install . -vv
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+        - hatchling >=1.5.0
+        - pip
+      run:
+        - python >=${{ python_min }}
+        - jupyter-live-content >=0.1.2,<0.2.0
+        - jupyter-server-mcp >=0.4.1,<0.5.0
+        - jupyterlab >=4.0.0,<5
+        - jupyterlab-commands-toolkit >=0.3.1,<0.4.0
+    tests:
+      - python:
+          imports:
+            - jupyter_ai_core
+          pip_check: true
+          python_version: ${{ python_min }}.*
+    about:
+      summary: "JupyterLab with the extensions that let AI agents work in it"
 
-tests:
-  - python:
-      imports:
-        - jupyter_ai
-      pip_check: true
-      python_version: ${{ python_min }}.*
+  - package:
+      name: jupyter-ai
+    source:
+      url: https://pypi.org/packages/source/j/jupyter-ai/jupyter_ai-${{ version }}.tar.gz
+      sha256: 9de4753cb40804cac00c0e0345e5933346fbcd977ea29118382f9937fc44abdf
+    build:
+      script: ${{ PYTHON }} -m pip install . -vv
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+        - hatchling >=1.4.0
+        - pip
+      run:
+        - python >=${{ python_min }}
+        - jupyter-ai-acp-client >=0.4.0,<0.5.0
+        - jupyter-ai-chat-commands >=0.0.4,<0.1.0
+        - jupyter-ai-core ==${{ version }}
+        - jupyter-ai-persona-manager >=0.4.0,<0.5.0
+        - jupyter-ai-router >=0.1.2,<0.2.0
+        - jupyter-ai-tools >=0.8.0,<0.9.0
+        - jupyterlab-chat >=0.26.2,<0.27.0
+    tests:
+      - python:
+          imports:
+            - jupyter_ai
+          pip_check: true
+          python_version: ${{ python_min }}.*
 
 about:
   homepage: https://github.com/jupyterlab/jupyter-ai

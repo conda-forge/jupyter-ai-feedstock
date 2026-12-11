@@ -3,11 +3,28 @@ About jupyter-ai-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/jupyter-ai-feedstock/blob/main/LICENSE.txt)
 
+
+About jupyter-ai
+----------------
+
 Home: https://github.com/jupyterlab/jupyter-ai
 
 Package license: BSD-3-Clause
 
 Summary: A set of extensions providing agentic AI in JupyterLab
+
+Development: https://github.com/jupyterlab/jupyter-ai
+
+Documentation: https://jupyter-ai.readthedocs.io/en/v3/
+
+About jupyter-ai-core
+---------------------
+
+Home: https://github.com/jupyterlab/jupyter-ai
+
+Package license: BSD-3-Clause
+
+Summary: JupyterLab with the extensions that let AI agents work in it
 
 Development: https://github.com/jupyterlab/jupyter-ai
 
@@ -33,6 +50,7 @@ Current release info
 | Name | Downloads | Version | Platforms |
 | --- | --- | --- | --- |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-jupyter--ai-green.svg)](https://anaconda.org/conda-forge/jupyter-ai) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/jupyter-ai.svg)](https://anaconda.org/conda-forge/jupyter-ai) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/jupyter-ai.svg)](https://anaconda.org/conda-forge/jupyter-ai) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/jupyter-ai.svg)](https://anaconda.org/conda-forge/jupyter-ai) |
+| [![Conda Recipe](https://img.shields.io/badge/recipe-jupyter--ai--core-green.svg)](https://anaconda.org/conda-forge/jupyter-ai-core) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/jupyter-ai-core.svg)](https://anaconda.org/conda-forge/jupyter-ai-core) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/jupyter-ai-core.svg)](https://anaconda.org/conda-forge/jupyter-ai-core) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/jupyter-ai-core.svg)](https://anaconda.org/conda-forge/jupyter-ai-core) |
 
 Installing jupyter-ai
 =====================
@@ -51,7 +69,7 @@ How to use
 <summary>With conda</summary>
 
 ```
-conda install jupyter-ai
+conda install jupyter-ai jupyter-ai-core
 ```
 
 </details>
@@ -60,7 +78,7 @@ conda install jupyter-ai
 <summary>With mamba</summary>
 
 ```
-mamba install jupyter-ai
+mamba install jupyter-ai jupyter-ai-core
 ```
 
 </details>
@@ -70,9 +88,9 @@ mamba install jupyter-ai
 
 ```
 # for adding to your local project
-pixi add jupyter-ai
+pixi add jupyter-ai jupyter-ai-core
 # for installing globally
-pixi global install jupyter-ai
+pixi global install jupyter-ai jupyter-ai-core
 ```
 
 </details>
@@ -126,6 +144,7 @@ mamba repoquery depends jupyter-ai --channel conda-forge
 </details>
 
 
+
 About conda-forge
 =================
 
@@ -140,9 +159,7 @@ for each of the installable packages. Such a repository is known as a *feedstock
 A feedstock is made up of a conda recipe (the instructions on what and how to build
 the package) and the necessary configurations for automatic building using freely
 available continuous integration services. Thanks to the awesome service provided by
-[Azure](https://azure.microsoft.com/en-us/services/devops/), [GitHub](https://github.com/),
-[CircleCI](https://circleci.com/), [AppVeyor](https://www.appveyor.com/),
-[Drone](https://cloud.drone.io/welcome), and [TravisCI](https://travis-ci.com/)
+[Azure](https://azure.microsoft.com/en-us/services/devops/) and [GitHub](https://github.com/)
 it is possible to build and upload installable packages to the
 [conda-forge](https://anaconda.org/conda-forge) [anaconda.org](https://anaconda.org/)
 channel for Linux, Windows and OSX respectively.
