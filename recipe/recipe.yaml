@@ -1,5 +1,5 @@
 context:
-  version: "3.2.0"
+  version: "3.3.0"
 
 package:
   name: jupyter-ai
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/j/jupyter-ai/jupyter_ai-${{ version }}.tar.gz
-  sha256: 278fb7534c187aa2ded4ffefdb0e3a41ddc4b039eaee4351e4c9d07bdd5ecbd4
+  sha256: 9de4753cb40804cac00c0e0345e5933346fbcd977ea29118382f9937fc44abdf
 
 build:
   noarch: python
